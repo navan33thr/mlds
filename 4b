@@ -1,0 +1,21 @@
+import pandas as pd
+
+filename = "sample_data.csv"
+df = pd.read_csv(filename)
+
+print("\n=== Preview of Dataset ===")
+print(df.head())
+
+print("\n=== Missing Values in Each Column ===")
+missing_values = df.isnull().sum()
+print(missing_values)
+
+print("\n=== Percentage of Missing Values ===")
+missing_percentage = (df.isnull().sum() / len(df)) * 100
+print(missing_percentage)
+
+print("\n=== Summary Statistics for Numerical Columns ===")
+summary_stats = df.describe().T
+summary_stats['median'] = df.median(numeric_only=True)
+summary_stats = summary_stats[['mean', 'median', 'std', 'min', 'max']]
+print(summary_stats)
