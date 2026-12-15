@@ -1,0 +1,26 @@
+import pandas as pd
+
+filename = "sample_data.csv"
+
+if filename.endswith('.csv'):
+    df = pd.read_csv(filename)
+elif filename.endswith(('.xls', '.xlsx')):
+    df = pd.read_excel(filename)
+
+print("\n=== Preview of Dataset ===")
+print(df.head())
+
+print("\n=== Data Types of Columns ===")
+print(df.dtypes)
+
+numerical_cols = df.select_dtypes(
+    include=['int64', 'float64']
+).columns.tolist()
+
+categorical_cols = df.select_dtypes(
+    include=['object']
+).columns.tolist()
+
+print("\n=== Classification of Columns ===")
+print(f"Numerical Columns ({len(numerical_cols)}): {numerical_cols}")
+print(f"Categorical/Object Columns ({len(categorical_cols)}): {categorical_cols}")
