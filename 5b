@@ -1,0 +1,27 @@
+import pandas as pd
+from scipy.stats import skew
+
+marks = [45, 50, 52, 55, 60, 62, 65, 70, 72, 75, 76, 80, 85, 90, 95, 98]
+marks_series = pd.Series(marks)
+
+skew_value = marks_series.skew()
+
+print("=== Students' Marks ===")
+print(marks)
+
+print("\n=== Skewness Calculation ===")
+print(f"Skewness Value: {skew_value:.3f}")
+
+print("\n=== Interpretation ===")
+
+if skew_value > 0:
+    print("The data is Positively Skewed (Right-Skewed).")
+    print("Most students scored below the mean, but a few high scores pulled the mean upward.")
+
+elif skew_value < 0:
+    print("The data is Negatively Skewed (Left-Skewed).")
+    print("Most students scored above the mean, but a few low scores pulled the mean downward.")
+
+else:
+    print("The data is Symmetric (No Skewness).")
+    print("The distribution of marks is balanced around the mean.")
