@@ -1,0 +1,23 @@
+import pandas as pd
+
+data = {
+    'Month': ['January', 'February', 'March', 'April', 'May', 'June',
+              'July', 'August', 'September', 'October', 'November', 'December'],
+    'Sales': [50000, 42000, 61000, 48000, 75000, 67000,
+              56000, 70000, 64000, 81000, 73000, 90000]
+}
+
+df = pd.DataFrame(data)
+
+df['Growth_Rate (%)'] = df['Sales'].pct_change() * 100
+
+print("Monthly Sales Growth Report")
+print(df)
+
+average_growth = df['Growth_Rate (%)'].mean()
+print(f"\nAverage Monthly Growth Rate: {average_growth:.2f}%")
+
+if average_growth > 0:
+    print("Overall Trend: Positive sales growth")
+else:
+    print("Overall Trend: Negative sales trend")
