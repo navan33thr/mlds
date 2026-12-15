@@ -1,0 +1,23 @@
+import pandas as pd
+
+df = pd.read_csv("sales_data.csv")
+
+print("First 5 Records of the Dataset:\n")
+print(df.head())
+
+print("\n--- Structure and Data Types ---\n")
+df.info()
+
+print("\n--- Summary Statistics of Numerical Columns ---\n")
+print(df.describe())
+
+print("\n--- Missing Values in Each Column ---\n")
+print(df.isnull().sum())
+
+print("\n--- Unique Values in Each Categorical Column ---\n")
+print("Regions:", df['Region'].unique())
+print("Months:", df['Month'].unique())
+print("Products:", df['Product'].unique())
+
+print("\n--- Sales Count by Region ---\n")
+print(df['Region'].value_counts())
