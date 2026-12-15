@@ -1,0 +1,14 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("iris.csv")
+data = df.iloc[1:20]
+
+data.plot.scatter('sepal.length', 'sepal.width')
+plt.show()
+
+data.hist(column='variety', by='variety')
+plt.show()
+
+data.boxplot(column='sepal.length', by='variety')
+plt.show()
