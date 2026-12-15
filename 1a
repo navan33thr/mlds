@@ -1,0 +1,12 @@
+import pandas as pd
+
+df = pd.read_csv("sales_data.csv")
+
+print("First 5 Records of the Dataset:\n")
+print(df.head())
+
+print("\n--- Basic Information About the Dataset ---\n")
+df.info()
+
+print("\nShape of Dataset (Rows, Columns):", df.shape)
+print("Column Names:", df.columns.tolist())
